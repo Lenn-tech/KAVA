@@ -3,12 +3,18 @@ import { Reveal } from "@/components/motion/reveal";
 import { ExternalLink } from "@/components/ui/external-link";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { TagList } from "@/components/ui/tag-list";
-import { education } from "@/data/education";
-import { experience } from "@/data/experience";
-import { isExternalHttpUrl } from "@/lib/content";
+import { isExternalHttpUrl, type SiteContent } from "@/lib/content";
 import { getSectionIndex } from "@/lib/sections";
 
-export function ExperienceEducation() {
+type ExperienceEducationProps = {
+  content: SiteContent;
+};
+
+export function ExperienceEducation({ content }: ExperienceEducationProps) {
+  const experience = content.experience;
+  const education = content.education;
+  const copy = content.timelineCopy;
+
   return (
     <section
       id="experience"
@@ -24,10 +30,10 @@ export function ExperienceEducation() {
         <SectionHeading
           id="experience-title"
           index={getSectionIndex("experience")}
-          label="Experience & education"
-          title="A path shaped by"
-          accent="shipping and learning."
-          description="The roles, collaborations, and formal learning that sit behind the work."
+          label={copy.eyebrow}
+          title={copy.title}
+          accent={copy.accent}
+          description={copy.description}
         />
 
         <div className="mt-14 grid gap-4 sm:mt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-5">
@@ -48,12 +54,12 @@ export function ExperienceEducation() {
                     />
                   </span>
                   <h3 className="text-[1.2rem] font-medium tracking-[-0.025em] text-ink">
-                    Experience
+                    {copy.experienceLabel}
                   </h3>
                 </div>
                 <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-faint">
                   {String(experience.length).padStart(2, "0")}{" "}
-                  {experience.length === 1 ? "role" : "roles"}
+                  {experience.length === 1 ? copy.counts.role[0] : copy.counts.role[1]}
                 </span>
               </div>
 
@@ -71,7 +77,8 @@ export function ExperienceEducation() {
 
                       <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-faint">
                         <span className="text-accent-bright">
-                          {entry.start} — {entry.end}
+                          {entry.start}
+                          {entry.end ? ` — ${entry.end}` : ""}
                         </span>
                         {entry.type && (
                           <>
@@ -124,7 +131,7 @@ export function ExperienceEducation() {
                       {entry.tech.length > 0 && (
                         <TagList
                           items={entry.tech}
-                          label={`${entry.role} technologies`}
+                          label={`${entry.role} ${copy.technologies}`}
                           className="mt-5"
                         />
                       )}
@@ -132,9 +139,10 @@ export function ExperienceEducation() {
                       {isExternalHttpUrl(entry.link) && (
                         <ExternalLink
                           href={entry.link}
+                          newTabLabel={content.ui.opensInNewTab}
                           className="group mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent-bright transition-colors hover:text-white"
                         >
-                          Visit organization
+                          {copy.visit}
                         </ExternalLink>
                       )}
                     </li>
@@ -142,11 +150,7 @@ export function ExperienceEducation() {
                 </ol>
               ) : (
                 <p className="relative z-10 mt-8 rounded-[20px] border border-dashed border-white/[0.12] bg-white/[0.02] p-5 text-sm leading-relaxed text-muted">
-                  [Add experience entries in{" "}
-                  <code className="font-mono text-[12px] text-ink/80">
-                    src/data/experience.ts
-                  </code>
-                  .]
+                  {copy.emptyExperience}
                 </p>
               )}
             </div>
@@ -164,12 +168,14 @@ export function ExperienceEducation() {
                     />
                   </span>
                   <h3 className="text-[1.2rem] font-medium tracking-[-0.025em] text-ink">
-                    Education
+                    {copy.educationLabel}
                   </h3>
                 </div>
                 <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-faint">
                   {String(education.length).padStart(2, "0")}{" "}
-                  {education.length === 1 ? "entry" : "entries"}
+                  {education.length === 1
+                    ? copy.counts.entry[0]
+                    : copy.counts.entry[1]}
                 </span>
               </div>
 
@@ -181,7 +187,8 @@ export function ExperienceEducation() {
                       className="rounded-[20px] border border-white/[0.06] bg-white/[0.02] p-5"
                     >
                       <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-accent-bright">
-                        {entry.start} — {entry.end}
+                        {entry.start}
+                        {entry.end ? ` — ${entry.end}` : ""}
                       </p>
                       <h4 className="mt-3 text-[1.1rem] font-medium leading-snug tracking-[-0.02em] text-ink">
                         {entry.credential}
@@ -220,11 +227,7 @@ export function ExperienceEducation() {
                 </ol>
               ) : (
                 <p className="mt-8 rounded-[20px] border border-dashed border-white/[0.12] bg-white/[0.02] p-5 text-sm leading-relaxed text-muted">
-                  [Add education entries in{" "}
-                  <code className="font-mono text-[12px] text-ink/80">
-                    src/data/education.ts
-                  </code>
-                  .]
+                  {copy.emptyEducation}
                 </p>
               )}
 

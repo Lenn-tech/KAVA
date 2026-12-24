@@ -9,6 +9,7 @@ type ExternalLinkProps = Omit<
   href: string;
   children: ReactNode;
   showIcon?: boolean;
+  newTabLabel: string;
 };
 
 /**
@@ -19,6 +20,7 @@ export function ExternalLink({
   href,
   children,
   showIcon = true,
+  newTabLabel,
   className,
   ...props
 }: ExternalLinkProps) {
@@ -40,7 +42,7 @@ export function ExternalLink({
           className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
       )}
-      <span className="sr-only"> (opens in a new tab)</span>
+      <span className="sr-only"> ({newTabLabel})</span>
     </a>
   );
 }

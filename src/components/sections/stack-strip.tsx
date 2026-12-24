@@ -1,16 +1,14 @@
 import { Reveal } from "@/components/motion/reveal";
+import type { SiteContent } from "@/lib/content";
 import { getSectionIndex } from "@/lib/sections";
 
-const STACK = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Tailwind CSS",
-  "Motion",
-  "Lucide React",
-] as const;
+type StackStripProps = {
+  content: SiteContent;
+};
 
-export function StackStrip() {
+export function StackStrip({ content }: StackStripProps) {
+  const copy = content.stack;
+
   return (
     <section
       id="stack"
@@ -25,22 +23,21 @@ export function StackStrip() {
                 {getSectionIndex("stack")}
               </span>
               <span aria-hidden="true" className="h-px w-8 bg-white/15" />
-              Stack
+              {copy.eyebrow}
             </p>
             <h2
               id="stack-title"
               className="mt-5 text-[2rem] font-medium leading-[1.05] tracking-[-0.045em] text-ink sm:text-[2.4rem]"
             >
-              A modern foundation.
+              {copy.title}
             </h2>
             <p className="mt-4 max-w-sm text-[14.5px] leading-[1.75] text-muted">
-              This site is engineered with a focused toolkit chosen for speed,
-              type safety, and motion that feels natural.
+              {copy.description}
             </p>
           </div>
 
           <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-[24px] border border-white/[0.07] bg-white/[0.07] min-[350px]:grid-cols-2 sm:grid-cols-3">
-            {STACK.map((name, index) => (
+            {copy.items.map((name, index) => (
               <li
                 key={name}
                 className="group relative flex min-h-[92px] flex-col justify-between bg-[#0D1118] p-5 transition-colors duration-500 hover:bg-[#121826] sm:min-h-[118px] sm:p-6"

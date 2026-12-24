@@ -1,29 +1,47 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
 } from "motion/react";
 import { ArrowDownRight, Menu, X } from "lucide-react";
+import {
+  LocaleSwitch,
+  LocaleSwitchFallback,
+} from "@/components/layout/locale-switch";
 import { Logo } from "@/components/ui/logo";
+import type { UiCopy } from "@/lib/content";
+import { localePath, type Locale } from "@/lib/i18n";
 import {
   getPrimarySectionId,
   getSectionIndex,
-  primarySections,
   sectionIds,
-  sections,
   type SectionId,
 } from "@/lib/sections";
-import { siteConfig } from "@/lib/site";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const DESKTOP_QUERY = "(min-width: 1024px)";
 const MOBILE_QUERY = "(max-width: 1023px)";
+
+export type SiteHeaderNavItem = {
+  id: SectionId;
+  label: string;
+  navLabel: string;
+  primaryNav: boolean;
+};
+
+type SiteHeaderProps = {
+  locale: Locale;
+  role: string;
+  tagline: string;
+  nav: SiteHeaderNavItem[];
+  labels: UiCopy;
+};
 
 /**
  * Next.js keeps previously visited route trees mounted but hidden. Require a
@@ -36,7 +54,13 @@ function getVisibleSection(id: SectionId): HTMLElement | null {
   return element;
 }
 
-export function SiteHeader() {
+export function SiteHeader({
+  locale,
+  role,
+  tagline,
+  nav,
+  labels,
+}: SiteHeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<SectionId | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -45,13 +69,15 @@ export function SiteHeader() {
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
   const wasMenuOpenRef = useRef(false);
 
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll();
   const progressScale = useSpring(scrollYProgress, {
     stiffness: 160,
     damping: 30,
     restDelta: 0.001,
   });
+
+  const primaryNav = nav.filter((item) => item.primaryNav);
 
   // Elevation + scroll-spy, batched on requestAnimationFrame. The homepage is
   // detected by the presence of its full section registry, so project pages
@@ -202,20 +228,25 @@ export function SiteHeader() {
         )}
       >
         <div className="container-shell relative flex h-[72px] items-center justify-between lg:h-20">
-          <Logo className="relative z-10" onClick={() => setIsMenuOpen(false)} />
+          <Logo
+            className="relative z-10"
+            href={localePath(locale, "#top")}
+            label={labels.logoLabel}
+            onClick={() => setIsMenuOpen(false)}
+          />
 
           <nav
-            aria-label="Primary"
+            aria-label={labels.primaryNav}
             className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block"
           >
             <ul className="flex items-center gap-0.5 rounded-full border border-white/[0.06] bg-white/[0.025] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-md">
-              {primarySections.map((item) => {
+              {primaryNav.map((item) => {
                 const isActive = activePrimary === item.id;
 
                 return (
                   <li key={item.id}>
                     <a
-                      href={`/#${item.id}`}
+                      href={localePath(locale, `#${item.id}`)}
                       aria-current={isActive ? "location" : undefined}
                       className={cn(
                         "relative inline-flex h-8 items-center rounded-full px-4 text-[12.5px] font-medium tracking-[0.01em] outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-accent-bright",
@@ -247,8 +278,14 @@ export function SiteHeader() {
                 aria-hidden="true"
                 className="size-1.5 rounded-full bg-accent-bright shadow-[0_0_10px_2px_rgba(96,165,250,0.55)]"
               />
-              {siteConfig.role}
+              {role}
             </span>
+
+            <Suspense
+              fallback={<LocaleSwitchFallback locale={locale} labels={labels} />}
+            >
+              <LocaleSwitch locale={locale} labels={labels} />
+            </Suspense>
 
             <button
               ref={menuButtonRef}
@@ -256,9 +293,7 @@ export function SiteHeader() {
               onClick={() => setIsMenuOpen((open) => !open)}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
-              aria-label={
-                isMenuOpen ? "Close navigation menu" : "Open navigation menu"
-              }
+              aria-label={isMenuOpen ? labels.closeMenu : labels.openMenu}
               className="relative grid size-10 place-items-center rounded-full border border-white/[0.09] bg-white/[0.03] text-ink transition-colors duration-300 hover:border-white/[0.18] hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright lg:hidden"
             >
               <AnimatePresence initial={false} mode="wait">
@@ -317,11 +352,11 @@ export function SiteHeader() {
             className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-white/[0.06] bg-background/95 backdrop-blur-2xl lg:hidden"
           >
             <nav
-              aria-label="Mobile"
+              aria-label={labels.mobileNav}
               className="container-shell flex min-h-full flex-col justify-between gap-10 pb-10 pt-6 sm:pt-8"
             >
               <ul className="flex flex-col">
-                {sections.map((item, index) => {
+                {nav.map((item, index) => {
                   const isActive = activeSection === item.id;
 
                   return (
@@ -340,7 +375,7 @@ export function SiteHeader() {
                     >
                       <a
                         ref={index === 0 ? firstMobileLinkRef : undefined}
-                        href={`/#${item.id}`}
+                        href={localePath(locale, `#${item.id}`)}
                         onClick={() => setIsMenuOpen(false)}
                         aria-current={isActive ? "location" : undefined}
                         className="group flex items-center justify-between gap-4 rounded-xl py-5 outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
@@ -391,11 +426,10 @@ export function SiteHeader() {
                     aria-hidden="true"
                     className="size-1.5 rounded-full bg-accent-bright shadow-[0_0_10px_2px_rgba(96,165,250,0.55)]"
                   />
-                  {siteConfig.role}
+                  {role}
                 </p>
                 <p className="max-w-xs text-sm leading-relaxed text-muted">
-                  Fast, considered digital products — from the first interface
-                  to the systems behind it.
+                  {tagline}
                 </p>
               </motion.div>
             </nav>

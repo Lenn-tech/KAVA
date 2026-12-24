@@ -1,58 +1,20 @@
 /**
- * Single source of truth for the homepage section order, numbering, and
- * navigation. `sections` follows the DOM order so indices stay in sync with
- * the rendered page; `primaryNav` selects the links shown in the desktop pill.
+ * Single source of truth for the homepage section order and numbering.
+ *
+ * Labels live in the locale content (`content.sections`) so the same registry
+ * drives English and Indonesian navigation without duplicating IDs. `sections`
+ * follows the DOM order so indices stay in sync with the rendered page.
  */
 
 export const sections = [
-  {
-    id: "top",
-    label: "Overview",
-    navLabel: "Overview",
-    primaryNav: true,
-  },
-  {
-    id: "about",
-    label: "About Me",
-    navLabel: "About",
-    primaryNav: true,
-  },
-  {
-    id: "capabilities",
-    label: "Capabilities",
-    navLabel: "Capabilities",
-    primaryNav: false,
-  },
-  {
-    id: "projects",
-    label: "Projects",
-    navLabel: "Projects",
-    primaryNav: true,
-  },
-  {
-    id: "tech-stack",
-    label: "Tech Stack",
-    navLabel: "Stack",
-    primaryNav: true,
-  },
-  {
-    id: "experience",
-    label: "Experience",
-    navLabel: "Experience",
-    primaryNav: true,
-  },
-  {
-    id: "contact",
-    label: "Contact",
-    navLabel: "Contact",
-    primaryNav: true,
-  },
-  {
-    id: "stack",
-    label: "Site Stack",
-    navLabel: "Site Stack",
-    primaryNav: false,
-  },
+  { id: "top", primaryNav: true },
+  { id: "about", primaryNav: true },
+  { id: "capabilities", primaryNav: false },
+  { id: "projects", primaryNav: true },
+  { id: "tech-stack", primaryNav: true },
+  { id: "experience", primaryNav: true },
+  { id: "contact", primaryNav: true },
+  { id: "stack", primaryNav: false },
 ] as const;
 
 export type Section = (typeof sections)[number];

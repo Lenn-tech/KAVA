@@ -5,7 +5,9 @@ import { cn } from "@/lib/utils";
 
 type ProjectMediaProps = {
   media: ProjectMediaData | null;
-  eyebrow?: string;
+  eyebrow: string;
+  previewLabel: string;
+  caseLabel: string;
   className?: string;
   sizes?: string;
 };
@@ -16,7 +18,9 @@ type ProjectMediaProps = {
  */
 export function ProjectMedia({
   media,
-  eyebrow = "Project preview",
+  eyebrow,
+  previewLabel,
+  caseLabel,
   className,
   sizes = "(min-width: 1024px) 50vw, 100vw",
 }: ProjectMediaProps) {
@@ -51,7 +55,7 @@ export function ProjectMedia({
             {eyebrow}
           </span>
           <span className="absolute right-4 top-4 font-mono text-[9px] uppercase tracking-[0.2em] text-faint/80 sm:right-5 sm:top-5">
-            KAVA / Case
+            {caseLabel}
           </span>
 
           <div className="absolute left-1/2 top-1/2 aspect-square w-[44%] max-w-[300px] -translate-x-1/2 -translate-y-1/2">
@@ -67,7 +71,7 @@ export function ProjectMedia({
 
           <span className="absolute bottom-4 left-4 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-faint sm:bottom-5 sm:left-5">
             <span className="size-1.5 rounded-full bg-accent-bright/80 shadow-[0_0_10px_2px_rgba(96,165,250,0.45)]" />
-            Blueprint preview
+            {previewLabel}
           </span>
           <span className="absolute bottom-4 right-4 font-mono text-[9px] uppercase tracking-[0.2em] text-faint/80 sm:bottom-5 sm:right-5">
             16 : 10

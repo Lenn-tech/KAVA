@@ -3,13 +3,21 @@ import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
 import { CopyEmailButton } from "@/components/ui/copy-email-button";
 import { ExternalLink } from "@/components/ui/external-link";
-import { contactContent } from "@/data/contact";
-import { isEmailAddress, isExternalHttpUrl } from "@/lib/content";
+import {
+  isEmailAddress,
+  isExternalHttpUrl,
+  type SiteContent,
+} from "@/lib/content";
 import { getSectionIndex } from "@/lib/sections";
 
-export function Contact() {
-  const { heading, intro, email, socials, availability } = contactContent;
-  const cleanEmail = email.trim();
+type ContactProps = {
+  content: SiteContent;
+};
+
+export function Contact({ content }: ContactProps) {
+  const { heading, intro, email, socials, availability } = content.contact;
+  const copy = content.contactCopy;
+  const cleanEmail = email?.trim() ?? "";
   const hasEmail = isEmailAddress(cleanEmail);
 
   return (
@@ -41,7 +49,7 @@ export function Contact() {
                     {getSectionIndex("contact")}
                   </span>
                   <span aria-hidden="true" className="h-px w-8 bg-white/15" />
-                  Contact
+                  {copy.eyebrow}
                 </p>
 
                 <h2
@@ -73,7 +81,7 @@ export function Contact() {
               <div className="space-y-4">
                 <div className="rounded-[24px] border border-white/[0.07] bg-[#0B0F17]/80 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-sm sm:p-6">
                   <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-faint">
-                    Email
+                    {copy.emailLabel}
                   </p>
 
                   {hasEmail ? (
@@ -87,21 +95,22 @@ export function Contact() {
                           className="w-full min-[430px]:w-auto"
                         >
                           <Mail aria-hidden="true" className="size-4" />
-                          Send an email
+                          {copy.sendEmail}
                         </ButtonLink>
                         <CopyEmailButton
                           email={cleanEmail}
+                          labels={copy.copyEmail}
                           className="w-full min-[430px]:w-auto"
                         />
                       </div>
                     </>
                   ) : (
                     <>
-                      <p className="mt-3 text-[15px] leading-relaxed text-muted">
-                        {email}
+                      <p className="mt-3 text-[15px] leading-relaxed text-ink/85">
+                        {copy.emailMissing}
                       </p>
-                      <p className="mt-3 font-mono text-[9.5px] uppercase tracking-[0.16em] text-faint">
-                        Direct email is inactive until a real address is added.
+                      <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
+                        {copy.emailMissingNote}
                       </p>
                     </>
                   )}
@@ -109,15 +118,16 @@ export function Contact() {
 
                 <div>
                   <p className="px-1 font-mono text-[9.5px] uppercase tracking-[0.2em] text-faint">
-                    Elsewhere
+                    {copy.elsewhereLabel}
                   </p>
-                  <ul className="mt-3 grid gap-2.5 sm:grid-cols-3">
+                  <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
                     {socials.map((social) => (
                       <li key={social.label}>
                         {isExternalHttpUrl(social.href) ? (
                           <ExternalLink
                             href={social.href}
                             showIcon={false}
+                            newTabLabel={content.ui.opensInNewTab}
                             className="group flex h-full items-center justify-between gap-2 border border-white/[0.08] bg-white/[0.03] px-4 py-3.5 transition-[translate,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-accent-bright/25 hover:bg-white/[0.055]"
                           >
                             <span className="min-w-0">

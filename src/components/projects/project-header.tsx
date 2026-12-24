@@ -2,18 +2,23 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
 import { TagList } from "@/components/ui/tag-list";
-import { isExternalHttpUrl, type Project } from "@/lib/content";
+import {
+  isExternalHttpUrl,
+  type Project,
+  type ProjectDetailCopy,
+} from "@/lib/content";
 
 type ProjectHeaderProps = {
   project: Project;
+  labels: ProjectDetailCopy;
 };
 
-export function ProjectHeader({ project }: ProjectHeaderProps) {
+export function ProjectHeader({ project, labels }: ProjectHeaderProps) {
   const meta = [
-    { label: "Role", value: project.role },
-    { label: "Year", value: project.year },
+    { label: labels.role, value: project.role },
+    ...(project.year ? [{ label: labels.year, value: project.year }] : []),
     ...(project.timeline
-      ? [{ label: "Timeline", value: project.timeline }]
+      ? [{ label: labels.timeline, value: project.timeline }]
       : []),
   ];
 
@@ -29,11 +34,11 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
     <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
       <Reveal>
         <p className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-faint">
-          <span className="text-accent-bright">Case study</span>
+          <span className="text-accent-bright">{labels.caseStudy}</span>
           <span aria-hidden="true" className="h-px w-8 bg-white/15" />
           {project.status === "placeholder"
-            ? "Placeholder content"
-            : "Project overview"}
+            ? labels.placeholder
+            : labels.overview}
         </p>
 
         <h1 className="mt-6 text-[clamp(2.6rem,7vw,5rem)] font-medium leading-[0.98] tracking-[-0.055em] text-balance text-ink">
@@ -70,11 +75,11 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
           {project.tech.length > 0 && (
             <div className="mt-5 border-t border-white/[0.06] pt-5">
               <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-faint">
-                Stack
+                {labels.stack}
               </p>
               <TagList
                 items={project.tech}
-                label={`${project.title} technologies`}
+                label={`${project.title} ${labels.technologies}`}
                 className="mt-3"
               />
             </div>
@@ -89,9 +94,9 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
                   rel="noopener noreferrer"
                   className="w-full min-[430px]:w-auto"
                 >
-                  View live
+                  {labels.viewLive}
                   <ArrowUpRight aria-hidden="true" className="size-4" />
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  <span className="sr-only"> ({labels.opensInNewTab})</span>
                 </ButtonLink>
               )}
               {repoHref && (
@@ -102,12 +107,12 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
                   variant="secondary"
                   className="w-full min-[430px]:w-auto"
                 >
-                  Repository
+                  {labels.repository}
                   <ArrowUpRight
                     aria-hidden="true"
                     className="size-4 text-accent-bright"
                   />
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  <span className="sr-only"> ({labels.opensInNewTab})</span>
                 </ButtonLink>
               )}
             </div>

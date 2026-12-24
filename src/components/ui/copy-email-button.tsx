@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import type { ContactCopy } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 type CopyStatus = "idle" | "copied" | "error";
 
 type CopyEmailButtonProps = {
   email: string;
+  labels: ContactCopy["copyEmail"];
   className?: string;
 };
 
@@ -34,7 +36,11 @@ async function writeToClipboard(text: string) {
 }
 
 /** Copies the owner's real email address and announces the result. */
-export function CopyEmailButton({ email, className }: CopyEmailButtonProps) {
+export function CopyEmailButton({
+  email,
+  labels,
+  className,
+}: CopyEmailButtonProps) {
   const [status, setStatus] = useState<CopyStatus>("idle");
   const resetTimer = useRef<number | null>(null);
 
@@ -87,14 +93,14 @@ export function CopyEmailButton({ email, className }: CopyEmailButtonProps) {
           />
         )}
         <span>
-          {isCopied ? "Copied" : isError ? "Copy failed" : "Copy email"}
+          {isCopied ? labels.copied : isError ? labels.error : labels.idle}
         </span>
       </button>
       <span role="status" aria-live="polite" className="sr-only">
         {isCopied
-          ? "Email address copied to clipboard."
+          ? labels.announcementCopied
           : isError
-            ? "Could not copy the email address."
+            ? labels.announcementError
             : ""}
       </span>
     </>

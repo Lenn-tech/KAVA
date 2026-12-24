@@ -1,23 +1,20 @@
 import { Reveal } from "@/components/motion/reveal";
-import type { ProjectSection } from "@/lib/content";
+import type { ProjectDetailCopy, ProjectSection } from "@/lib/content";
 
 type ProjectNarrativeProps = {
   sections: ProjectSection[];
+  labels: ProjectDetailCopy;
 };
 
 /**
  * Renders the extensible case-study body. Add, remove, or reorder sections in
  * project data without touching this component.
  */
-export function ProjectNarrative({ sections }: ProjectNarrativeProps) {
+export function ProjectNarrative({ sections, labels }: ProjectNarrativeProps) {
   if (sections.length === 0) {
     return (
       <p className="rounded-[24px] border border-dashed border-white/[0.12] bg-white/[0.02] p-6 text-sm leading-relaxed text-muted">
-        [Add narrative sections to this project in{" "}
-        <code className="font-mono text-[12px] text-ink/80">
-          src/data/projects.ts
-        </code>
-        .]
+        {labels.emptyNarrative}
       </p>
     );
   }

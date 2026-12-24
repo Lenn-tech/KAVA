@@ -1,8 +1,9 @@
-# KAVA — Personal Developer Portfolio
+# KAVA — Valent's Developer Portfolio
 
-A premium dark personal portfolio for a **Full-Stack Developer**. The site pairs
-an editorial visual system with a typed, data-driven content layer and
-extensible project case-study pages.
+A bilingual dark personal portfolio for **Valent**, a Full-Stack Developer and
+sixth-semester Health Information Management student at Politeknik Negeri
+Jember. The site pairs an editorial visual system with a typed, localized
+content layer and a project case-study page.
 
 Section order on the homepage:
 
@@ -23,100 +24,112 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). The root redirects to the
+default English locale at `/en`; Indonesian lives at `/id`.
 
-| Command               | Purpose                              |
-| --------------------- | ------------------------------------ |
-| `npm run dev`         | Start the development server         |
-| `npm run build`       | Create a production build            |
-| `npm run start`       | Serve the production build           |
-| `npm run lint`        | Run ESLint                           |
-| `npx tsc --noEmit`    | Type-check without emitting files    |
+| Command            | Purpose                           |
+| ------------------ | --------------------------------- |
+| `npm run dev`      | Start the development server      |
+| `npm run build`    | Create a production build         |
+| `npm run start`    | Serve the production build        |
+| `npm run lint`     | Run ESLint                        |
+| `npx tsc --noEmit` | Type-check without emitting files |
+
+## Routing & locales
+
+- Every page is served from an explicit locale prefix: `/en` (default) and
+  `/id` (Bahasa Indonesia).
+- `src/proxy.ts` redirects `/` and any unprefixed path to its `/en` counterpart
+  with a `307`.
+- Internal links are built with `localePath` (`src/lib/i18n.ts`) so navigation
+  and hash anchors keep the active locale. The header language switcher swaps
+  the locale segment while preserving the rest of the route.
+- Unknown paths, unknown locales after prefixing, and unknown project slugs are
+  rewritten to an unmatched route with a real `404` status. The localized
+  `global-not-found` page renders the same designed 404 UI, metadata, header,
+  and footer as the rest of the site. This keeps a true `404` status even with
+  Cache Components enabled.
 
 ## Structure
 
 ```
 src/
 ├── app/
-│   ├── globals.css             # Design tokens, base styles, component utilities
-│   ├── icon.svg                # KAVA app icon
-│   ├── layout.tsx              # Fonts, metadata, shared shell
-│   ├── not-found.tsx           # Styled 404 page
-│   ├── page.tsx                # Homepage composition
-│   └── projects/[slug]/page.tsx # Project detail route
+│   ├── globals.css                  # Design tokens, base styles, utilities
+│   ├── global-not-found.tsx         # Localized designed 404 (real 404 status)
+│   └── [lang]/
+│       ├── icon.svg                 # KAVA app icon
+│       ├── layout.tsx               # Localized document, fonts, metadata
+│       ├── not-found.tsx            # Localized not-found boundary
+│       ├── page.tsx                 # Homepage composition
+│       └── projects/[slug]/page.tsx # Project detail route
 ├── components/
-│   ├── layout/                 # Header, footer, decorative backdrop
-│   ├── motion/                 # Shared reveal / hero title animations
-│   ├── projects/               # Project card, media, header, narrative, nav
-│   ├── sections/               # Homepage sections
-│   └── ui/                     # Heading, tags, links, copy-email, logo, buttons
-├── data/                       # Typed portfolio content
-│   ├── about.ts
-│   ├── contact.ts
-│   ├── education.ts
-│   ├── experience.ts
-│   ├── projects.ts
-│   └── tech-stack.ts
+│   ├── layout/                      # Header, footer, document shell, backdrop, locale switch
+│   ├── motion/                      # Shared reveal / hero title animations
+│   ├── projects/                    # Project card, media, header, narrative, nav
+│   ├── sections/                    # Homepage sections + shared 404 view
+│   └── ui/                          # Heading, tags, links, copy-email, logo, buttons
+├── data/
+│   ├── content/                     # Localized copy: en.ts, id.ts + accessor
+│   └── project-slugs.ts             # Slugs shared with the proxy
 ├── lib/
-│   ├── content.ts              # Content types, placeholder helpers, href/email guards
-│   ├── projects.ts             # Project ordering, lookup, adjacency selectors
-│   ├── sections.ts             # Single source for section order, numbering, primary nav
-│   ├── site.ts                 # Brand config and metadata copy
-│   └── utils.ts                # Class name helper
-└── proxy.ts                    # Pre-render slug check for real 404 status
+│   ├── content.ts                   # SiteContent types and href/email guards
+│   ├── i18n.ts                      # Locale registry and path helpers
+│   ├── projects.ts                  # Project ordering, lookup, adjacency selectors
+│   ├── request-content.ts           # Locale/content resolution for not-found.tsx
+│   ├── sections.ts                  # Section order, numbering, primary nav
+│   ├── site.ts                      # Brand name and copyright year
+│   └── utils.ts                     # Class name helper
+└── proxy.ts                         # Locale redirects + real 404 rewrites
 ```
 
-## Content & placeholders
+## Content
 
-All portfolio copy lives in `src/data/*` and is typed in `src/lib/content.ts`.
-No personal details, achievements, employers, dates, or links are invented.
+All copy lives in `src/data/content/en.ts` and `src/data/content/id.ts`, typed
+by `SiteContent` in `src/lib/content.ts`. Both files share the same shape, so a
+missing translation fails type checking.
 
-- **Bracketed values are intentional placeholders.** `placeholder()` wraps copy
-  as `[ ... ]` so missing content stays visible in the UI. Replace bracketed
-  text with real information before publishing.
+- **Real details only.** No proficiency levels, certifications, metrics,
+  employers, or URLs are invented. Optional dates (`year`, `timeline`, `end`)
+  are omitted when unknown.
 - **Missing links stay inert.** URLs are `null` until a real destination exists.
-  External links activate only for real `http(s)` URLs; mailto and copy-email
-  controls activate only for a real email address. There is no contact form or
-  backend.
+  Contact renders GitHub as an active external link, while email and LinkedIn
+  stay inactive with no fabricated address or URL.
+- **Featured project.** HeartCare is an academic team project; the copy
+  describes the Firebase backend and core application work and notes that the
+  existing AI/ML models were integrated, not developed from scratch.
 - **Tech Stack vs. Site Stack.** The professional Tech Stack section
-  (`#tech-stack`) uses placeholder tool names until replaced. The Site Stack
-  colophon (`#stack`) describes this website's own build stack.
+  (`#tech-stack`) lists Valent's tools. The Site Stack colophon (`#stack`)
+  describes this website's own build stack.
 - **Navigation comes from `src/lib/sections.ts`.** The desktop navigation lists
   the six primary sections at `lg+`; the mobile menu lists all eight numbered
   sections.
 
 ### Project case studies
 
-`src/data/projects.ts` contains two placeholder projects. Each generates a
-statically prerendered route under `/projects/[slug]` with a breadcrumb,
-metadata panel, cover/fallback visual, highlights, narrative sections, optional
-gallery, and previous/next navigation.
+`src/data/content/*.ts` currently contains one published project, HeartCare.
+Its detail page is statically prerendered at `/en/projects/heartcare` and
+`/id/projects/heartcare` with a breadcrumb, metadata panel, cover fallback
+visual, highlights, narrative sections, and localized metadata (canonical plus
+`hreflang` alternates). Published pages are indexable; unknown slugs return a
+real `404`.
 
-To replace a placeholder project:
-
-1. Edit its entry in `src/data/projects.ts` (slug, title, summary, role, dates,
-   tech, highlights, narrative sections, links, optional gallery).
-2. Add cover/gallery images under `public/projects/` and reference them with
-   `{ src: "/projects/...", alt, width, height }`.
-3. Set `status: "published"` once the content is real.
-
-Placeholder project pages are emitted with `robots: noindex, nofollow`;
-published pages opt into `index, follow`. Unknown project slugs return a real
-`404` status through `src/proxy.ts` (a pre-render slug check) instead of a
-streamed `200` soft-404. `generateStaticParams()` and the proxy both read from
-`getProjectSlugs()`, so new entries are picked up automatically.
+To add another project, add an entry with the same slug to both locale files and
+list the slug in `src/data/project-slugs.ts`. Optional cover/gallery images can
+live under `public/projects/` and be referenced as
+`{ src: "/projects/...", alt, width, height }`.
 
 ## Design system
 
-| Token            | Value     | Role                          |
-| ---------------- | --------- | ----------------------------- |
-| `background`     | `#090B10` | Page canvas                   |
-| `surface`        | `#151923` | Raised panels                 |
-| `accent`         | `#2563EB` | Primary electric blue         |
-| `accent-bright`  | `#60A5FA` | Highlights, icons, focus      |
-| `ink`            | `#F5F7FB` | Primary text                  |
-| `muted`          | `#9AA5B8` | Supporting copy               |
-| `faint`          | `#768197` | Labels and metadata           |
+| Token           | Value     | Role                         |
+| --------------- | --------- | ---------------------------- |
+| `background`    | `#090B10` | Page canvas                  |
+| `surface`       | `#151923` | Raised panels                |
+| `accent`        | `#2563EB` | Primary electric blue        |
+| `accent-bright` | `#60A5FA` | Highlights, icons, focus     |
+| `ink`           | `#F5F7FB` | Primary text                 |
+| `muted`         | `#9AA5B8` | Supporting copy              |
+| `faint`         | `#768197` | Labels and metadata          |
 
 Typography pairs **Geist** (UI), **Geist Mono** (labels and code), and
 **Instrument Serif** italic (editorial accents), all loaded through `next/font`.
@@ -125,6 +138,8 @@ Typography pairs **Geist** (UI), **Geist Mono** (labels and code), and
 
 - Semantic landmarks, one visible `h1` per page, ordered headings, breadcrumb
   and project navigation landmarks, and a skip link.
+- Localized landmarks, labels, language switch, and 404 content in both
+  locales.
 - Keyboard-accessible navigation with visible focus rings; the mobile menu
   supports Escape, restores focus to its trigger, and locks background scroll.
 - Scroll-spy navigation ignores hidden route trees after client-side
@@ -132,17 +147,3 @@ Typography pairs **Geist** (UI), **Geist Mono** (labels and code), and
 - `prefers-reduced-motion` is honored in CSS and in Motion-driven components:
   reveals appear immediately, looping signals are removed, and smooth scrolling
   is disabled.
-
-## Current placeholders
-
-Nothing in `src/data/*` contains real personal content yet. Replace the
-bracketed values in:
-
-- `about.ts` — intro, principles, location/focus/current facts; add portrait and
-  résumé URL when available.
-- `projects.ts` — both project entries, cover art, links, highlights, and
-  narrative.
-- `tech-stack.ts` — intro, group summaries, and tool names.
-- `experience.ts` — roles, organizations, dates, summaries, outcomes, and links.
-- `education.ts` — credential, institution, location, dates, and details.
-- `contact.ts` — email, availability, and social URLs/handles.

@@ -1,42 +1,43 @@
-import { projects } from "@/data/projects";
+import { getContent } from "@/data/content";
+import { projectSlugs } from "@/data/project-slugs";
 import type { Project } from "@/lib/content";
+import type { Locale } from "@/lib/i18n";
 
-/** Projects ordered for display; sorting is derived, data stays declarative. */
-const orderedProjects = [...projects].sort((a, b) => a.order - b.order);
-
-export function getAllProjects(): Project[] {
-  return orderedProjects;
+export function getProjects(locale: Locale): Project[] {
+  return [...getContent(locale).projects].sort((a, b) => a.order - b.order);
 }
 
-export function getFeaturedProjects(): Project[] {
-  return orderedProjects.filter((project) => project.featured);
+export function getFeaturedProjects(locale: Locale): Project[] {
+  return getProjects(locale).filter((project) => project.featured);
 }
 
-export function getProjectBySlug(slug: string): Project | undefined {
-  return orderedProjects.find((project) => project.slug === slug);
+export function getProjectBySlug(
+  locale: Locale,
+  slug: string,
+): Project | undefined {
+  return getProjects(locale).find((project) => project.slug === slug);
 }
 
-export function getProjectSlugs(): string[] {
-  return orderedProjects.map((project) => project.slug);
+export function getProjectSlugs(): readonly string[] {
+  return projectSlugs;
 }
 
-export function getAdjacentProjects(slug: string): {
+export function getAdjacentProjects(
+  locale: Locale,
+  slug: string,
+): {
   previous: Project | null;
   next: Project | null;
 } {
-  const position = orderedProjects.findIndex(
-    (project) => project.slug === slug,
-  );
+  const projects = getProjects(locale);
+  const position = projects.findIndex((project) => project.slug === slug);
 
   if (position === -1) {
     return { previous: null, next: null };
   }
 
   return {
-    previous: position > 0 ? orderedProjects[position - 1] : null,
-    next:
-      position < orderedProjects.length - 1
-        ? orderedProjects[position + 1]
-        : null,
+    previous: position > 0 ? projects[position - 1] : null,
+    next: position < projects.length - 1 ? projects[position + 1] : null,
   };
 }

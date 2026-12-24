@@ -1,14 +1,19 @@
-import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
+import type { NotFoundCopy } from "@/lib/content";
+import { localePath, type Locale } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "Page not found",
-  description: "The page you are looking for does not exist or has moved.",
+type NotFoundViewProps = {
+  locale: Locale;
+  copy: NotFoundCopy;
 };
 
-export default function NotFound() {
+/**
+ * Shared 404 content, used by both the localized not-found boundary and the
+ * proxy's 404 route so every miss renders the same designed page.
+ */
+export function NotFoundView({ locale, copy }: NotFoundViewProps) {
   return (
     <section
       id="not-found"
@@ -31,7 +36,7 @@ export default function NotFound() {
           <p className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-faint">
             <span className="text-accent-bright">404</span>
             <span aria-hidden="true" className="h-px w-8 bg-white/15" />
-            Page not found
+            {copy.eyebrow}
           </p>
 
           <p
@@ -45,28 +50,30 @@ export default function NotFound() {
             id="not-found-title"
             className="mt-8 text-[2.2rem] font-medium leading-[1.05] tracking-[-0.045em] text-ink sm:text-[3rem]"
           >
-            This page slipped{" "}
+            {copy.titleLead}{" "}
             <span className="bg-[linear-gradient(100deg,#FFFFFF_10%,#C7D9FF_60%,#7FA8FF_100%)] bg-clip-text font-serif text-[1.14em] font-normal italic tracking-[-0.02em] text-transparent">
-              off the map.
+              {copy.titleAccent}
             </span>
           </h1>
 
           <p className="mt-5 max-w-xl text-[15px] leading-[1.8] text-muted">
-            The address may be mistyped, or the page may have moved. Head back
-            to the homepage, or jump straight to the selected work.
+            {copy.description}
           </p>
 
           <div className="mt-9 flex w-full flex-col justify-center gap-3 min-[430px]:w-auto min-[430px]:flex-row">
-            <ButtonLink href="/" className="w-full min-[430px]:w-auto">
+            <ButtonLink
+              href={localePath(locale, "/")}
+              className="w-full min-[430px]:w-auto"
+            >
               <ArrowLeft aria-hidden="true" className="size-4" />
-              Back to home
+              {copy.home}
             </ButtonLink>
             <ButtonLink
-              href="/#projects"
+              href={localePath(locale, "#projects")}
               variant="secondary"
               className="w-full min-[430px]:w-auto"
             >
-              View projects
+              {copy.projects}
               <ArrowUpRight aria-hidden="true" className="size-4 text-accent-bright" />
             </ButtonLink>
           </div>

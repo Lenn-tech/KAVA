@@ -2,11 +2,19 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ProjectMedia } from "@/components/projects/project-media";
 import { TagList } from "@/components/ui/tag-list";
-import type { Project } from "@/lib/content";
+import type {
+  Project,
+  ProjectDetailCopy,
+  ProjectsCopy,
+} from "@/lib/content";
+import { localePath, type Locale } from "@/lib/i18n";
 
 type ProjectCardProps = {
   project: Project;
   index: number;
+  locale: Locale;
+  labels: ProjectsCopy["card"];
+  mediaLabels: Pick<ProjectDetailCopy, "blueprintPreview" | "caseLabel">;
 };
 
 /**
@@ -14,7 +22,13 @@ type ProjectCardProps = {
  * pseudo-element, keeping one clear tab stop while the entire surface is
  * clickable. Hover motion is CSS-only.
  */
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  index,
+  locale,
+  labels,
+  mediaLabels,
+}: ProjectCardProps) {
   const number = String(index + 1).padStart(2, "0");
 
   return (
@@ -22,7 +36,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       <div className="relative m-2 overflow-hidden rounded-[21px] border border-white/[0.06]">
         <ProjectMedia
           media={project.cover}
-          eyebrow={`Project ${number}`}
+          eyebrow={`${labels.project} ${number}`}
+          previewLabel={mediaLabels.blueprintPreview}
+          caseLabel={mediaLabels.caseLabel}
           className="aspect-[16/10]"
           sizes="(min-width: 1024px) 580px, (min-width: 768px) 45vw, 92vw"
         />
@@ -31,16 +47,18 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       <div className="flex flex-1 flex-col px-6 pb-6 pt-4 sm:px-7 sm:pb-7">
         <div className="flex items-center justify-between gap-4">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
-            Case study / {number}
+            {labels.caseStudy} / {number}
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-            {project.year}
-          </span>
+          {project.year && (
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+              {project.year}
+            </span>
+          )}
         </div>
 
         <h3 className="mt-4 text-[1.45rem] font-medium leading-[1.15] tracking-[-0.03em] text-ink sm:text-[1.65rem]">
           <Link
-            href={`/projects/${project.slug}`}
+            href={localePath(locale, `/projects/${project.slug}`)}
             className="rounded-sm outline-none after:absolute after:inset-0 after:z-20 after:rounded-[28px] after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-accent-bright focus-visible:after:ring-inset"
           >
             {project.title}
@@ -54,7 +72,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         <div className="mt-auto pt-7">
           <TagList
             items={project.tech}
-            label={`${project.title} technologies`}
+            label={`${project.title} ${labels.technologies}`}
           />
 
           <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/[0.06] pt-5">
@@ -62,7 +80,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               {project.role}
             </span>
             <span className="inline-flex shrink-0 items-center gap-2 text-[13px] font-medium text-ink transition-colors duration-300 group-hover:text-accent-bright">
-              View case study
+              {labels.view}
               <ArrowUpRight
                 aria-hidden="true"
                 className="size-4 text-accent-bright transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

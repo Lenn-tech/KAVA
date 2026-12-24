@@ -1,11 +1,19 @@
 import { Reveal } from "@/components/motion/reveal";
 import { ProjectCard } from "@/components/projects/project-card";
 import { SectionHeading } from "@/components/ui/section-heading";
+import type { SiteContent } from "@/lib/content";
+import type { Locale } from "@/lib/i18n";
 import { getFeaturedProjects } from "@/lib/projects";
 import { getSectionIndex } from "@/lib/sections";
 
-export function FeaturedProjects() {
-  const projects = getFeaturedProjects();
+type FeaturedProjectsProps = {
+  locale: Locale;
+  content: SiteContent;
+};
+
+export function FeaturedProjects({ locale, content }: FeaturedProjectsProps) {
+  const projects = getFeaturedProjects(locale);
+  const copy = content.projectsCopy;
 
   return (
     <section
@@ -22,10 +30,10 @@ export function FeaturedProjects() {
         <SectionHeading
           id="projects-title"
           index={getSectionIndex("projects")}
-          label="Featured projects"
-          title="Selected work."
-          accent="Built end to end."
-          description="A closer look at selected builds — the problem, the decisions behind them, and what shipped."
+          label={copy.eyebrow}
+          title={copy.title}
+          accent={copy.accent}
+          description={copy.description}
         />
 
         {projects.length > 0 ? (
@@ -33,7 +41,13 @@ export function FeaturedProjects() {
             {projects.map((project, index) => (
               <li key={project.slug} className="h-full">
                 <Reveal delay={0.08 * index} className="h-full">
-                  <ProjectCard project={project} index={index} />
+                  <ProjectCard
+                    project={project}
+                    index={index}
+                    locale={locale}
+                    labels={copy.card}
+                    mediaLabels={content.projectDetail}
+                  />
                 </Reveal>
               </li>
             ))}
@@ -41,11 +55,7 @@ export function FeaturedProjects() {
         ) : (
           <Reveal className="mt-14 sm:mt-16">
             <p className="rounded-[26px] border border-dashed border-white/[0.12] bg-white/[0.02] p-8 text-sm leading-relaxed text-muted">
-              [Add at least one project to{" "}
-              <code className="font-mono text-[12px] text-ink/80">
-                src/data/projects.ts
-              </code>{" "}
-              to populate this section.]
+              {copy.empty}
             </p>
           </Reveal>
         )}

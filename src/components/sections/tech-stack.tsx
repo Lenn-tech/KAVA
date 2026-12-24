@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { techStackContent } from "@/data/tech-stack";
+import type { SiteContent } from "@/lib/content";
 import { getSectionIndex } from "@/lib/sections";
 
 const GROUP_ICONS = {
@@ -17,8 +17,13 @@ const GROUP_ICONS = {
   delivery: Rocket,
 } as const;
 
-export function TechStack() {
-  const { intro, groups } = techStackContent;
+type TechStackProps = {
+  content: SiteContent;
+};
+
+export function TechStack({ content }: TechStackProps) {
+  const { intro, groups } = content.techStack;
+  const copy = content.techStackCopy;
 
   return (
     <section
@@ -30,9 +35,9 @@ export function TechStack() {
         <SectionHeading
           id="tech-stack-title"
           index={getSectionIndex("tech-stack")}
-          label="Tech stack"
-          title="A deliberate toolkit."
-          accent="For real products."
+          label={copy.eyebrow}
+          title={copy.title}
+          accent={copy.accent}
           description={intro}
         />
 
@@ -56,7 +61,7 @@ export function TechStack() {
                         </span>
                         <div>
                           <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-faint">
-                            Layer {String(index + 1).padStart(2, "0")}
+                            {copy.layerLabel} {String(index + 1).padStart(2, "0")}
                           </p>
                           <h3 className="mt-1 text-[1.3rem] font-medium tracking-[-0.025em] text-ink">
                             {group.label}

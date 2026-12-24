@@ -50,6 +50,7 @@ export function LogoMark({ className = "size-9" }: LogoMarkProps) {
 
 type LogoProps = {
   href?: string;
+  label?: string;
   className?: string;
   markClassName?: string;
   wordmarkClassName?: string;
@@ -58,6 +59,7 @@ type LogoProps = {
 
 export function Logo({
   href = "/#top",
+  label = "KAVA — back to top",
   className,
   markClassName,
   wordmarkClassName,
@@ -67,7 +69,7 @@ export function Logo({
     <a
       href={href}
       onClick={onClick}
-      aria-label="KAVA — back to top"
+      aria-label={label}
       className={cn(
         "group inline-flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-4 focus-visible:ring-offset-background",
         className,

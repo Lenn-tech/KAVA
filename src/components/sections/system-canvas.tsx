@@ -5,7 +5,6 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useSpring,
 } from "motion/react";
 import {
@@ -17,33 +16,31 @@ import {
   Rocket,
 } from "lucide-react";
 import { LogoGlyph } from "@/components/ui/logo";
+import type { SystemCanvasCopy } from "@/lib/content";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 const NODES = [
   {
     id: "interface",
-    label: "Interface",
     icon: PanelsTopLeft,
     position: "left-[20%] top-[20%]",
     path: "M 132 52 H 146 C 160 52 174 64 174 78 V 112",
   },
   {
     id: "systems",
-    label: "Systems",
     icon: Braces,
     position: "left-[80%] top-[20%]",
     path: "M 288 52 H 274 C 260 52 246 64 246 78 V 112",
   },
   {
     id: "data",
-    label: "Data",
     icon: Database,
     position: "left-[20%] top-[80%]",
     path: "M 132 208 H 146 C 160 208 174 196 174 182 V 148",
   },
   {
     id: "delivery",
-    label: "Delivery",
     icon: Rocket,
     position: "left-[80%] top-[80%]",
     path: "M 288 208 H 274 C 260 208 246 196 246 182 V 148",
@@ -100,13 +97,17 @@ const CODE_LINES: ReadonlyArray<ReadonlyArray<{ text: string; tone: TokenTone }>
   [{ text: "};", tone: "punct" }],
 ];
 
+type SystemCanvasProps = {
+  labels: SystemCanvasCopy;
+};
+
 /**
  * Interactive "system canvas": a glass console showing how KAVA thinks about
  * a product — four layers feeding one core. Tilts subtly toward the pointer.
  * Purely presentational; the same ideas are stated in text elsewhere.
  */
-export function SystemCanvas() {
-  const prefersReducedMotion = useReducedMotion();
+export function SystemCanvas({ labels }: SystemCanvasProps) {
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const rotateX = useSpring(0, { stiffness: 140, damping: 18, mass: 0.5 });
   const rotateY = useSpring(0, { stiffness: 140, damping: 18, mass: 0.5 });
@@ -186,10 +187,10 @@ export function SystemCanvas() {
             <div className="px-3 pb-3 pt-4 sm:px-4 sm:pb-4">
               <div className="mb-2.5 flex items-center justify-between gap-3 px-1">
                 <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-faint sm:text-[9.5px]">
-                  System map
+                  {labels.systemMap}
                 </span>
                 <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted sm:text-[9.5px]">
-                  04 layers / 01 core
+                  {labels.layersCore}
                 </span>
               </div>
 
@@ -324,7 +325,7 @@ export function SystemCanvas() {
                           strokeWidth={1.75}
                         />
                         <span className="whitespace-nowrap text-[clamp(8px,2.7cqw,12.5px)] font-medium leading-none tracking-[-0.01em]">
-                          {node.label}
+                          {labels.nodes[node.id]}
                         </span>
                       </motion.div>
                     </div>
@@ -349,12 +350,12 @@ export function SystemCanvas() {
                   profile.ts
                 </span>
                 <span className="hidden font-mono text-[9px] uppercase tracking-[0.2em] text-faint/80 min-[390px]:inline">
-                  typed / full-stack
+                  {labels.profileMeta}
                 </span>
               </div>
 
               <pre className="overflow-hidden font-mono text-[9.5px] leading-[1.95] tracking-[-0.01em] text-[#D5DEED] sm:text-[11px]">
-                <code aria-label="KAVA profile code snippet">
+                <code aria-label={labels.codeLabel}>
                   {CODE_LINES.map((tokens, lineIndex) => (
                     <span key={lineIndex} className="block whitespace-pre">
                       <span
@@ -388,10 +389,10 @@ export function SystemCanvas() {
         </span>
         <span className="flex flex-col">
           <span className="text-[12.5px] font-medium leading-tight tracking-[-0.01em] text-ink">
-            End-to-end
+            {labels.chipTitle}
           </span>
           <span className="font-mono text-[8.5px] uppercase tracking-[0.18em] text-faint">
-            by design
+            {labels.chipSubtitle}
           </span>
         </span>
       </motion.div>

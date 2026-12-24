@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion, type Transition } from "motion/react";
+import { motion, type Transition } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 /** Shared "out-expo" curve used across CSS and Motion animations. */
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -25,7 +26,7 @@ export function FadeIn({
   duration = 0.85,
   y = 24,
 }: FadeInProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const transition: Transition = {
     duration: prefersReducedMotion ? 0 : duration,
@@ -60,7 +61,7 @@ export function Reveal({
   y = 26,
   amount = 0.2,
 }: RevealProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const transition: Transition = {
     duration: prefersReducedMotion ? 0 : duration,
@@ -72,6 +73,7 @@ export function Reveal({
     <motion.div
       className={className}
       initial={prefersReducedMotion ? false : { opacity: 0, y }}
+      animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount }}
       transition={transition}

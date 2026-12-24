@@ -7,22 +7,31 @@ import { ProjectHeader } from "@/components/projects/project-header";
 import { ProjectMedia } from "@/components/projects/project-media";
 import { ProjectNarrative } from "@/components/projects/project-narrative";
 import { ProjectNav } from "@/components/projects/project-nav";
-import { getAdjacentProjects, getProjectBySlug, getProjectSlugs } from "@/lib/projects";
+import { getContent } from "@/data/content";
+import { projectSlugs } from "@/data/project-slugs";
+import { isLocale, localePath } from "@/lib/i18n";
+import {
+  getAdjacentProjects,
+  getProjectBySlug,
+} from "@/lib/projects";
 import { siteConfig } from "@/lib/site";
 
 type ProjectPageProps = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ lang: string; slug: string }>;
 };
 
 export function generateStaticParams() {
-  return getProjectSlugs().map((slug) => ({ slug }));
+  return projectSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const { lang, slug } = await params;
+
+  if (!isLocale(lang)) notFound();
+
+  const project = getProjectBySlug(lang, slug);
 
   if (!project) {
     notFound();
@@ -34,12 +43,20 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.summary,
+    alternates: {
+      canonical: `/${lang}/projects/${project.slug}`,
+      languages: {
+        en: `/en/projects/${project.slug}`,
+        id: `/id/projects/${project.slug}`,
+        "x-default": `/en/projects/${project.slug}`,
+      },
+    },
     robots: isPlaceholder
       ? { index: false, follow: false }
       : { index: true, follow: true },
     openGraph: {
       type: "article",
-      locale: "en_US",
+      locale: lang === "en" ? "en_US" : "id_ID",
       siteName: siteConfig.name,
       title: socialTitle,
       description: project.summary,
@@ -53,18 +70,23 @@ export async function generateMetadata({
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
-  const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const { lang, slug } = await params;
+
+  if (!isLocale(lang)) notFound();
+
+  const content = getContent(lang);
+  const project = getProjectBySlug(lang, slug);
 
   if (!project) {
     notFound();
   }
 
-  const { previous, next } = getAdjacentProjects(project.slug);
+  const labels = content.projectDetail;
+  const { previous, next } = getAdjacentProjects(lang, project.slug);
   const coverEyebrow =
     project.status === "placeholder"
-      ? "Placeholder preview"
-      : "Project preview";
+      ? labels.placeholderPreview
+      : labels.preview;
 
   return (
     <article
@@ -82,14 +104,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
       <div className="container-shell">
         <Reveal>
-          <nav aria-label="Breadcrumb">
+          <nav aria-label={labels.breadcrumbLabel}>
             <ol className="flex flex-wrap items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-faint">
               <li>
                 <Link
-                  href="/"
+                  href={localePath(lang, "/")}
                   className="rounded-sm outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-4 focus-visible:ring-offset-background"
                 >
-                  Home
+                  {labels.breadcrumbHome}
                 </Link>
               </li>
               <li aria-hidden="true">
@@ -97,10 +119,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </li>
               <li>
                 <Link
-                  href="/#projects"
+                  href={localePath(lang, "#projects")}
                   className="rounded-sm outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-4 focus-visible:ring-offset-background"
                 >
-                  Projects
+                  {labels.breadcrumbProjects}
                 </Link>
               </li>
               <li aria-hidden="true">
@@ -117,7 +139,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </Reveal>
 
         <div className="mt-10 sm:mt-12">
-          <ProjectHeader project={project} />
+          <ProjectHeader project={project} labels={labels} />
         </div>
 
         <Reveal delay={0.12} className="mt-12 sm:mt-14 lg:mt-16">
@@ -126,6 +148,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <ProjectMedia
                 media={project.cover}
                 eyebrow={coverEyebrow}
+                previewLabel={labels.blueprintPreview}
+                caseLabel={labels.caseLabel}
                 className="aspect-[16/10] sm:aspect-[16/9]"
                 sizes="(min-width: 1360px) 1280px, 100vw"
               />
@@ -149,13 +173,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </span>
                 <div>
                   <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-faint">
-                    Snapshot
+                    {labels.snapshot}
                   </p>
                   <h2
                     id="project-highlights-title"
                     className="mt-0.5 text-[1.2rem] font-medium tracking-[-0.025em] text-ink"
                   >
-                    Highlights
+                    {labels.highlights}
                   </h2>
                 </div>
               </div>
@@ -178,36 +202,32 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </ol>
               ) : (
                 <p className="mt-6 border-t border-white/[0.06] pt-6 text-sm leading-relaxed text-muted">
-                  [Add highlights for this project in{" "}
-                  <code className="font-mono text-[12px] text-ink/80">
-                    src/data/projects.ts
-                  </code>
-                  .]
+                  {labels.emptyHighlights}
                 </p>
               )}
 
               <div className="mt-7 border-t border-white/[0.06] pt-5">
                 <Link
-                  href="/#projects"
+                  href={localePath(lang, "#projects")}
                   className="group inline-flex items-center gap-2 rounded-lg text-[13px] font-medium text-ink transition-colors hover:text-accent-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-4 focus-visible:ring-offset-background"
                 >
                   <ArrowLeft
                     aria-hidden="true"
                     className="size-4 text-accent-bright transition-transform duration-300 group-hover:-translate-x-0.5"
                   />
-                  All projects
+                  {labels.allProjects}
                 </Link>
               </div>
             </aside>
           </Reveal>
 
           <div>
-            <ProjectNarrative sections={project.sections} />
+            <ProjectNarrative sections={project.sections} labels={labels} />
 
             {project.gallery.length > 0 && (
               <div className="mt-12 sm:mt-14">
                 <h2 className="text-[1.5rem] font-medium tracking-[-0.03em] text-ink">
-                  Gallery
+                  {labels.gallery}
                 </h2>
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                   {project.gallery.map((media, index) => (
@@ -216,6 +236,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         <div className="overflow-hidden rounded-[22px] border border-white/[0.07]">
                           <ProjectMedia
                             media={media}
+                            eyebrow={labels.preview}
+                            previewLabel={labels.blueprintPreview}
+                            caseLabel={labels.caseLabel}
                             className="aspect-[4/3]"
                             sizes="(min-width: 1024px) 30vw, 100vw"
                           />
@@ -231,7 +254,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         {(previous || next) && (
           <div className="mt-16 border-t border-white/[0.06] pt-8 sm:mt-20">
-            <ProjectNav previous={previous} next={next} />
+            <ProjectNav
+              previous={previous}
+              next={next}
+              locale={lang}
+              labels={labels}
+            />
           </div>
         )}
       </div>
