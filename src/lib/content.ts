@@ -162,6 +162,12 @@ export type ProjectMedia = {
   height: number;
 };
 
+export type ProjectGalleryItem = ProjectMedia & {
+  id: string;
+  title: string;
+  caption: string;
+};
+
 export type ProjectSection = {
   id: string;
   heading: string;
@@ -177,6 +183,8 @@ export type Project = {
   title: string;
   tagline: string;
   summary: string;
+  projectType?: string;
+  institution?: string;
   year?: string;
   role: string;
   timeline?: string;
@@ -188,7 +196,7 @@ export type Project = {
     repo: LinkHref;
   };
   sections: ProjectSection[];
-  gallery: ProjectMedia[];
+  gallery: ProjectGalleryItem[];
 };
 
 export type ProjectsCopy = SectionHeadingCopy & {
@@ -207,6 +215,8 @@ export type ProjectDetailCopy = {
   caseStudy: string;
   overview: string;
   placeholder: string;
+  projectType: string;
+  institution: string;
   role: string;
   year: string;
   timeline: string;
@@ -215,6 +225,9 @@ export type ProjectDetailCopy = {
   snapshot: string;
   allProjects: string;
   gallery: string;
+  galleryEyebrow: string;
+  galleryDescription: string;
+  demoNotice: string;
   previous: string;
   next: string;
   viewLive: string;

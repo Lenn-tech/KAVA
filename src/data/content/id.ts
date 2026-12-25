@@ -1,5 +1,7 @@
 import type { SiteContent } from "@/lib/content";
 
+const HEARTCARE_SCREEN = { width: 1080, height: 2340 } as const;
+
 /**
  * Indonesian content.
  *
@@ -158,7 +160,9 @@ export const idContent: SiteContent = {
       tagline:
         "Skrining risiko kardiovaskular, rekam pasien, dan konsultasi dokter dalam satu aplikasi kesehatan.",
       summary:
-        "Proyek tim akademik yang menyatukan skrining kardiovaskular, rekam pasien, dan konsultasi dokter dalam satu aplikasi Flutter. Saya membangun backend Firebase dan logika inti aplikasinya.",
+        "Proyek tim akademik di Politeknik Negeri Jember yang menyatukan skrining kardiovaskular, rekam pasien, dan konsultasi dokter dalam satu aplikasi Flutter. Saya membangun backend Firebase dan logika inti aplikasinya.",
+      projectType: "Proyek Tim Akademik",
+      institution: "Politeknik Negeri Jember",
       role: "Pengembang Backend & Pengembang Inti Aplikasi",
       tech: [
         "Flutter",
@@ -171,19 +175,23 @@ export const idContent: SiteContent = {
         "CNN",
       ],
       highlights: [
-        "Membangun logika backend Firebase, termasuk autentikasi dan akses berbasis peran.",
-        "Merancang aturan data dan keamanan Firestore serta mengimplementasikan Cloud Functions.",
-        "Mengimplementasikan pemesanan dan penjadwalan dokter, serta siklus hidup chat konsultasi dan pembatasan aksesnya.",
-        "Mengintegrasikan model AI/ML yang sudah ada untuk skrining kardiovaskular ke dalam aplikasi.",
+        "Membangun logika backend Firebase, termasuk autentikasi dan akses berbasis peran untuk pasien dan dokter.",
+        "Merancang data dan aturan keamanan Cloud Firestore serta mengimplementasikan Cloud Functions.",
+        "Mengimplementasikan pemesanan dan penjadwalan dokter, siklus hidup chat konsultasi, dan pembatasan aksesnya.",
+        "Mengintegrasikan model regresi logistik dan CNN yang sudah ada ke dalam alur skrining kardiovaskular.",
       ],
-      cover: null,
+      cover: {
+        src: "/images/projects/heartcare/welcome.png",
+        alt: "Layar selamat datang HeartCare dengan logo HeartCare, pesan 'Jaga Detak Sehat Jantung Anda', serta pilihan untuk memulai atau membuat akun.",
+        ...HEARTCARE_SCREEN,
+      },
       links: { live: null, repo: null },
       sections: [
         {
           id: "context",
           heading: "Konteks",
           paragraphs: [
-            "HeartCare adalah proyek tim akademik untuk aplikasi layanan kesehatan. Produk ini menyatukan tiga alur: skrining risiko kardiovaskular, rekam pasien, dan konsultasi dengan dokter.",
+            "HeartCare adalah proyek tim akademik di Politeknik Negeri Jember. Produk ini menyatukan tiga alur: skrining risiko kardiovaskular, rekam pasien, dan konsultasi dengan dokter.",
             "Tujuannya adalah satu aplikasi Flutter tempat pasien dapat memeriksa risiko, menyimpan rekamannya di satu tempat, serta memesan dan mengelola konsultasi.",
           ],
         },
@@ -196,7 +204,7 @@ export const idContent: SiteContent = {
           ],
           bullets: [
             "Firebase Authentication dengan akses berbasis peran untuk pasien dan dokter.",
-            "Model data dan aturan keamanan Firestore untuk rekam, pemesanan, dan konsultasi.",
+            "Model data dan aturan keamanan Cloud Firestore untuk rekam, pemesanan, dan konsultasi.",
             "Cloud Functions untuk logika aplikasi sisi server.",
             "Pemesanan dan penjadwalan dokter, termasuk siklus hidup chat konsultasi dan pembatasan aksesnya.",
             "Integrasi model regresi logistik dan CNN yang sudah ada ke dalam alur skrining kardiovaskular.",
@@ -206,12 +214,95 @@ export const idContent: SiteContent = {
           id: "outcome",
           heading: "Hasil",
           paragraphs: [
-            "Proyek ini mencakup skrining, rekam pasien, dan konsultasi dokter dari awal sampai akhir. Kontribusi saya adalah backend dan alur inti aplikasi yang menyatukan bagian-bagian tersebut.",
+            "Proyek ini menyatukan skrining, rekam pasien, dan konsultasi dokter dalam satu alur. Kontribusi saya adalah backend dan logika inti aplikasi di balik alur tersebut.",
             "Model AI/ML merupakan aset yang sudah ada dan diintegrasikan ke dalam aplikasi; proyek ini tidak mengembangkannya dari nol.",
+            "Layar-layar di galeri menampilkan alur pasien dengan data demo sintetis; bukan rekam pasien nyata.",
           ],
         },
       ],
-      gallery: [],
+      gallery: [
+        {
+          id: "welcome",
+          src: "/images/projects/heartcare/welcome.png",
+          alt: "Layar selamat datang HeartCare dengan logo HeartCare, pesan 'Jaga Detak Sehat Jantung Anda', tiga ubin fitur, serta pilihan untuk memulai atau membuat akun.",
+          title: "Layar selamat datang",
+          caption:
+            "Layar pembuka memperkenalkan fitur skrining, kardiologi, dan pengingat HeartCare, dengan tombol untuk memulai atau mendaftar akun baru.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "login",
+          src: "/images/projects/heartcare/login.png",
+          alt: "Layar masuk HeartCare dengan tab Masuk Pasien dan Masuk Dokter di atas kolom email dan kata sandi yang kosong.",
+          title: "Masuk berbasis peran",
+          caption:
+            "Pintu masuk terpisah untuk pasien dan dokter, dengan email, kata sandi, dan akses pemulihan akun.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "patient-home",
+          src: "/images/projects/heartcare/patient-home.png",
+          alt: "Layar beranda pasien HeartCare yang menampilkan kartu skrining AI, ubin layanan pengingat obat, konsultasi dokter, dan edukasi kesehatan, kartu jadwal contoh, serta navigasi bawah.",
+          title: "Beranda pasien",
+          caption:
+            "Dasbor pasien setelah masuk, dengan pintu masuk skrining AI, ubin layanan, dan navigasi bawah.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "screening-form",
+          src: "/images/projects/heartcare/screening-form.png",
+          alt: "Formulir skrining HeartCare langkah 5 dari 5 yang menanyakan jumlah pembuluh darah yang terlihat saat pemeriksaan dan hasil pemeriksaan thal.",
+          title: "Input skrining",
+          caption:
+            "Langkah 5 dari kuesioner skrining terstruktur untuk mencatat observasi klinis dan hasil pemeriksaan.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "screening-data",
+          src: "/images/projects/heartcare/screening-data.png",
+          alt: "Layar tinjau data HeartCare yang menampilkan usia, jenis kelamin, jenis nyeri dada, tekanan darah, kolesterol, gula darah puasa, EKG, detak jantung maksimum, dan nilai skrining lainnya.",
+          title: "Tinjau data",
+          caption:
+            "Ringkasan nilai skrining yang dimasukkan untuk dikonfirmasi sebelum hasil risiko dihasilkan.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "screening-result",
+          src: "/images/projects/heartcare/screening-result.png",
+          alt: "Layar hasil skrining HeartCare yang menampilkan kartu hijau 'Risiko Rendah', saran, serta tombol untuk berkonsultasi dengan dokter atau kembali ke beranda.",
+          title: "Hasil skrining",
+          caption:
+            "Hasil risiko rendah dengan penjelasan sederhana, saran gaya hidup, dan tombol cepat untuk berkonsultasi dengan dokter.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "screening-history",
+          src: "/images/projects/heartcare/screening-history.png",
+          alt: "Layar detail riwayat skrining HeartCare dengan lencana 'Rendah', ringkasan evaluasi risiko rendah, serta kelompok data pengukuran vital dan hasil uji jantung.",
+          title: "Riwayat skrining",
+          caption:
+            "Rekam skrining tersimpan yang menampilkan tingkat risiko, ringkasan evaluasi, dan data yang dimasukkan pada penilaian tersebut.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "doctor-booking",
+          src: "/images/projects/heartcare/doctor-booking.png",
+          alt: "Layar pemilihan jadwal HeartCare yang menampilkan kalender September 2026, opsi metode konsultasi, pilihan durasi 15 hingga 60 menit, legenda status slot, dan slot pagi yang tersedia atau sudah dipesan.",
+          title: "Penjadwalan dokter",
+          caption:
+            "Alur pemesanan untuk memilih tanggal konsultasi, durasi sesi, dan slot waktu yang tersedia dari jadwal dokter.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "consultation-chat",
+          src: "/images/projects/heartcare/consultation-chat.png",
+          alt: "Layar chat konsultasi HeartCare yang menampilkan pemberitahuan koneksi real-time Firebase, pesan pasien, balasan dokter, kartu hasil skrining risiko rendah yang dibagikan, dan kolom pesan.",
+          title: "Chat konsultasi",
+          caption:
+            "Pesan konsultasi real-time dengan kartu hasil skrining bersama, sehingga dokter dapat meninjau penilaian terbaru pasien dalam konteks.",
+          ...HEARTCARE_SCREEN,
+        },
+      ],
     },
   ],
 
@@ -237,6 +328,8 @@ export const idContent: SiteContent = {
     caseStudy: "Studi kasus",
     overview: "Ringkasan proyek",
     placeholder: "Konten sementara",
+    projectType: "Jenis proyek",
+    institution: "Institusi",
     role: "Peran",
     year: "Tahun",
     timeline: "Linimasa",
@@ -245,6 +338,11 @@ export const idContent: SiteContent = {
     snapshot: "Ringkasan",
     allProjects: "Semua proyek",
     gallery: "Galeri",
+    galleryEyebrow: "Layar aplikasi",
+    galleryDescription:
+      "Alur pasien dari masuk hingga konsultasi, ditampilkan dalam proporsi potret asli. Semua nilai kesehatan dan obat adalah data demo sintetis.",
+    demoNotice:
+      "Semua layar menggunakan data demo sintetis. Tidak ada informasi pasien atau klinis nyata yang ditampilkan.",
     previous: "Proyek sebelumnya",
     next: "Proyek berikutnya",
     viewLive: "Lihat versi live",

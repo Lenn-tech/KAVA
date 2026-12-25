@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ChevronRight, ListChecks } from "lucide-react";
+import { ArrowLeft, ChevronRight, ListChecks, ShieldCheck } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
+import { ProjectGallery } from "@/components/projects/project-gallery";
 import { ProjectHeader } from "@/components/projects/project-header";
 import { ProjectMedia } from "@/components/projects/project-media";
 import { ProjectNarrative } from "@/components/projects/project-narrative";
@@ -150,11 +151,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 eyebrow={coverEyebrow}
                 previewLabel={labels.blueprintPreview}
                 caseLabel={labels.caseLabel}
-                className="aspect-[16/10] sm:aspect-[16/9]"
+                className="aspect-[4/5] sm:aspect-[4/3] xl:aspect-[16/9]"
                 sizes="(min-width: 1360px) 1280px, 100vw"
+                phoneSizes="(min-width: 1024px) 300px, (min-width: 640px) 230px, 55vw"
               />
             </div>
           </div>
+          <p className="mt-4 flex items-start gap-2.5 px-1 text-[12.5px] leading-relaxed text-faint sm:px-2">
+            <ShieldCheck
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-accent-bright/80"
+            />
+            {labels.demoNotice}
+          </p>
         </Reveal>
 
         <div className="mt-14 grid gap-10 sm:mt-16 lg:mt-20 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-start lg:gap-16">
@@ -223,34 +232,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
           <div>
             <ProjectNarrative sections={project.sections} labels={labels} />
-
-            {project.gallery.length > 0 && (
-              <div className="mt-12 sm:mt-14">
-                <h2 className="text-[1.5rem] font-medium tracking-[-0.03em] text-ink">
-                  {labels.gallery}
-                </h2>
-                <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-                  {project.gallery.map((media, index) => (
-                    <li key={`${media.src}-${index}`}>
-                      <Reveal delay={0.05 * index}>
-                        <div className="overflow-hidden rounded-[22px] border border-white/[0.07]">
-                          <ProjectMedia
-                            media={media}
-                            eyebrow={labels.preview}
-                            previewLabel={labels.blueprintPreview}
-                            caseLabel={labels.caseLabel}
-                            className="aspect-[4/3]"
-                            sizes="(min-width: 1024px) 30vw, 100vw"
-                          />
-                        </div>
-                      </Reveal>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
         </div>
+
+        {project.gallery.length > 0 && (
+          <ProjectGallery items={project.gallery} labels={labels} />
+        )}
 
         {(previous || next) && (
           <div className="mt-16 border-t border-white/[0.06] pt-8 sm:mt-20">

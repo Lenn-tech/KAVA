@@ -66,7 +66,7 @@ src/
 ├── components/
 │   ├── layout/                      # Header, footer, document shell, backdrop, locale switch
 │   ├── motion/                      # Shared reveal / hero title animations
-│   ├── projects/                    # Project card, media, header, narrative, nav
+│   ├── projects/                    # Project card, device mockup, gallery, header, narrative, nav
 │   ├── sections/                    # Homepage sections + shared 404 view
 │   └── ui/                          # Heading, tags, links, copy-email, logo, buttons
 ├── data/
@@ -95,9 +95,11 @@ missing translation fails type checking.
 - **Missing links stay inert.** URLs are `null` until a real destination exists.
   Contact renders GitHub as an active external link, while email and LinkedIn
   stay inactive with no fabricated address or URL.
-- **Featured project.** HeartCare is an academic team project; the copy
-  describes the Firebase backend and core application work and notes that the
-  existing AI/ML models were integrated, not developed from scratch.
+- **Featured project.** HeartCare is an academic team project at Politeknik
+  Negeri Jember; the copy describes the Firebase backend and core application
+  work and notes that the existing AI/ML models were integrated, not developed
+  from scratch. Its screenshots are presented in phone mockups and labelled as
+  synthetic demo data.
 - **Tech Stack vs. Site Stack.** The professional Tech Stack section
   (`#tech-stack`) lists Valent's tools. The Site Stack colophon (`#stack`)
   describes this website's own build stack.
@@ -109,15 +111,19 @@ missing translation fails type checking.
 
 `src/data/content/*.ts` currently contains one published project, HeartCare.
 Its detail page is statically prerendered at `/en/projects/heartcare` and
-`/id/projects/heartcare` with a breadcrumb, metadata panel, cover fallback
-visual, highlights, narrative sections, and localized metadata (canonical plus
-`hreflang` alternates). Published pages are indexable; unknown slugs return a
-real `404`.
+`/id/projects/heartcare` with a breadcrumb, metadata panel (project type,
+institution, role, stack), phone-framed cover, highlights, narrative sections,
+a localized screenshot gallery with captions and alt text, and localized
+metadata (canonical plus `hreflang` alternates). Published pages are indexable;
+unknown slugs return a real `404`.
 
 To add another project, add an entry with the same slug to both locale files and
-list the slug in `src/data/project-slugs.ts`. Optional cover/gallery images can
-live under `public/projects/` and be referenced as
-`{ src: "/projects/...", alt, width, height }`.
+list the slug in `src/data/project-slugs.ts`. HeartCare's portrait screenshots
+live in `public/images/projects/heartcare/` and are referenced as
+`{ src: "/images/projects/heartcare/<file>.png", alt, width, height }`.
+Portrait covers are automatically presented inside the phone mockup; landscape
+covers fill the frame. Gallery entries add `id`, `title`, and `caption`, and
+every image path must exist under `public/`.
 
 ## Design system
 

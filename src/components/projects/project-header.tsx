@@ -15,6 +15,12 @@ type ProjectHeaderProps = {
 
 export function ProjectHeader({ project, labels }: ProjectHeaderProps) {
   const meta = [
+    ...(project.projectType
+      ? [{ label: labels.projectType, value: project.projectType }]
+      : []),
+    ...(project.institution
+      ? [{ label: labels.institution, value: project.institution }]
+      : []),
     { label: labels.role, value: project.role },
     ...(project.year ? [{ label: labels.year, value: project.year }] : []),
     ...(project.timeline

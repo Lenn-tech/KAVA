@@ -5,6 +5,7 @@ import type { SiteContent } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { getFeaturedProjects } from "@/lib/projects";
 import { getSectionIndex } from "@/lib/sections";
+import { cn } from "@/lib/utils";
 
 type FeaturedProjectsProps = {
   locale: Locale;
@@ -14,6 +15,7 @@ type FeaturedProjectsProps = {
 export function FeaturedProjects({ locale, content }: FeaturedProjectsProps) {
   const projects = getFeaturedProjects(locale);
   const copy = content.projectsCopy;
+  const isSingle = projects.length === 1;
 
   return (
     <section
@@ -37,7 +39,12 @@ export function FeaturedProjects({ locale, content }: FeaturedProjectsProps) {
         />
 
         {projects.length > 0 ? (
-          <ul className="mt-14 grid gap-4 sm:mt-16 md:grid-cols-2 lg:gap-5">
+          <ul
+            className={cn(
+              "mt-14 grid gap-4 sm:mt-16 lg:gap-5",
+              !isSingle && "md:grid-cols-2",
+            )}
+          >
             {projects.map((project, index) => (
               <li key={project.slug} className="h-full">
                 <Reveal delay={0.08 * index} className="h-full">
@@ -46,7 +53,8 @@ export function FeaturedProjects({ locale, content }: FeaturedProjectsProps) {
                     index={index}
                     locale={locale}
                     labels={copy.card}
-                    mediaLabels={content.projectDetail}
+                    detailLabels={content.projectDetail}
+                    variant={isSingle ? "showcase" : "grid"}
                   />
                 </Reveal>
               </li>

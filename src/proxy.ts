@@ -59,5 +59,8 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/|__nextjs).*)"],
+  // Static artwork in `public/images` must bypass locale routing so the
+  // image optimizer and direct file requests resolve instead of being
+  // redirected to a locale-prefixed path.
+  matcher: ["/((?!_next/|__nextjs|images/).*)"],
 };

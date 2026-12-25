@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DeviceStage } from "@/components/projects/device-stage";
 import { LogoGlyph } from "@/components/ui/logo";
 import type { ProjectMedia as ProjectMediaData } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -10,11 +11,14 @@ type ProjectMediaProps = {
   caseLabel: string;
   className?: string;
   sizes?: string;
+  phoneSizes?: string;
+  preload?: boolean;
 };
 
 /**
- * Project cover image with a blueprint-style fallback when no artwork has been
- * supplied yet. The fallback is purely decorative so placeholders stay honest.
+ * Project cover. Portrait screenshots are presented inside a phone mockup on
+ * a dark stage; landscape artwork fills the frame; missing artwork falls back
+ * to a purely decorative blueprint.
  */
 export function ProjectMedia({
   media,
@@ -23,29 +27,17 @@ export function ProjectMedia({
   caseLabel,
   className,
   sizes = "(min-width: 1024px) 50vw, 100vw",
+  phoneSizes = "(min-width: 1024px) 300px, (min-width: 640px) 180px, 140px",
+  preload = false,
 }: ProjectMediaProps) {
-  return (
-    <div
-      className={cn(
-        "relative isolate w-full overflow-hidden bg-[#080B11]",
-        className,
-      )}
-    >
-      {media ? (
-        <>
-          <Image
-            src={media.src}
-            alt={media.alt}
-            fill
-            sizes={sizes}
-            className="object-cover transition-[scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,11,17,0)_55%,rgba(8,11,17,0.45)_100%)]"
-          />
-        </>
-      ) : (
+  if (!media) {
+    return (
+      <div
+        className={cn(
+          "relative isolate w-full overflow-hidden bg-[#080B11]",
+          className,
+        )}
+      >
         <div aria-hidden="true" className="absolute inset-0">
           <div className="absolute inset-0 bg-[radial-gradient(90%_110%_at_78%_10%,rgba(37,99,235,0.34),transparent_58%)]" />
           <div className="blueprint-dots absolute inset-0 opacity-50" />
@@ -73,11 +65,53 @@ export function ProjectMedia({
             <span className="size-1.5 rounded-full bg-accent-bright/80 shadow-[0_0_10px_2px_rgba(96,165,250,0.45)]" />
             {previewLabel}
           </span>
-          <span className="absolute bottom-4 right-4 font-mono text-[9px] uppercase tracking-[0.2em] text-faint/80 sm:bottom-5 sm:right-5">
-            16 : 10
-          </span>
         </div>
+      </div>
+    );
+  }
+
+  if (media.height > media.width) {
+    return (
+      <DeviceStage
+        media={media}
+        sizes={phoneSizes}
+        preload={preload}
+        className={className}
+        labels={{
+          topLeft: eyebrow,
+          topRight: caseLabel,
+          bottomLeft: (
+            <span className="flex items-center gap-2">
+              <span className="size-1.5 rounded-full bg-accent-bright/80 shadow-[0_0_10px_2px_rgba(96,165,250,0.45)]" />
+              {previewLabel}
+            </span>
+          ),
+          bottomRight: "9 : 19.5",
+        }}
+      />
+    );
+  }
+
+  return (
+    <div
+      className={cn(
+        "relative isolate w-full overflow-hidden bg-[#080B11]",
+        className,
       )}
+    >
+      <Image
+        src={media.src}
+        alt={media.alt}
+        fill
+        sizes={sizes}
+        preload={preload}
+        quality={90}
+        className="object-cover transition-[scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,11,17,0)_55%,rgba(8,11,17,0.45)_100%)]"
+      />
     </div>
   );
 }

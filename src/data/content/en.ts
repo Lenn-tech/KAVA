@@ -1,5 +1,7 @@
 import type { SiteContent } from "@/lib/content";
 
+const HEARTCARE_SCREEN = { width: 1080, height: 2340 } as const;
+
 /**
  * English content — the default locale.
  *
@@ -157,7 +159,9 @@ export const enContent: SiteContent = {
       tagline:
         "Cardiovascular risk screening, patient records, and doctor consultations in one healthcare app.",
       summary:
-        "An academic team project that brings cardiovascular screening, patient records, and doctor consultations into a single Flutter application. I built the Firebase backend and the core application logic behind it.",
+        "An academic team project at Politeknik Negeri Jember that brings cardiovascular screening, patient records, and doctor consultations into a single Flutter application. I built the Firebase backend and the core application logic behind it.",
+      projectType: "Academic Team Project",
+      institution: "Politeknik Negeri Jember",
       role: "Backend Developer & Core Application Developer",
       tech: [
         "Flutter",
@@ -170,19 +174,23 @@ export const enContent: SiteContent = {
         "CNN",
       ],
       highlights: [
-        "Built the Firebase backend logic, including authentication and role-based access.",
-        "Designed Firestore data and security rules and implemented Cloud Functions.",
-        "Implemented doctor booking and scheduling, plus the consultation chat lifecycle and access restrictions.",
-        "Integrated existing AI/ML models for cardiovascular screening into the application.",
+        "Built Firebase backend logic, including authentication and role-based access for patients and doctors.",
+        "Designed Cloud Firestore data and security rules, and implemented Cloud Functions.",
+        "Implemented doctor booking and scheduling, the consultation chat lifecycle, and its access restrictions.",
+        "Integrated existing logistic regression and CNN models into the cardiovascular screening flow.",
       ],
-      cover: null,
+      cover: {
+        src: "/images/projects/heartcare/welcome.png",
+        alt: "HeartCare welcome screen with the HeartCare logo, the message 'Jaga Detak Sehat Jantung Anda', and options to start or create an account.",
+        ...HEARTCARE_SCREEN,
+      },
       links: { live: null, repo: null },
       sections: [
         {
           id: "context",
           heading: "Context",
           paragraphs: [
-            "HeartCare was an academic team project for a healthcare application. The product brought three workflows together: cardiovascular risk screening, patient records, and consultations with a doctor.",
+            "HeartCare was an academic team project at Politeknik Negeri Jember. The product brought three workflows together: cardiovascular risk screening, patient records, and consultations with a doctor.",
             "The goal was a single Flutter app where a patient could check their risk, keep their records in one place, and book and manage a consultation.",
           ],
         },
@@ -195,7 +203,7 @@ export const enContent: SiteContent = {
           ],
           bullets: [
             "Firebase Authentication with role-based access for patients and doctors.",
-            "Firestore data model and security rules for records, bookings, and consultations.",
+            "Cloud Firestore data model and security rules for records, bookings, and consultations.",
             "Cloud Functions for server-side application logic.",
             "Doctor booking and scheduling, including the consultation chat lifecycle and access restrictions.",
             "Integration of existing logistic regression and CNN models into the cardiovascular screening flow.",
@@ -205,12 +213,95 @@ export const enContent: SiteContent = {
           id: "outcome",
           heading: "Outcome",
           paragraphs: [
-            "The project covered screening, patient records, and doctor consultations end to end. My contribution was the backend and the core application flow that held those pieces together.",
+            "The project brought screening, patient records, and doctor consultations together in a single flow. My contribution was the backend and the core application logic behind that flow.",
             "The AI/ML models were existing assets integrated into the app; this project did not develop them from scratch.",
+            "The screens in the gallery show the patient flow with synthetic demo data; they are not real patient records.",
           ],
         },
       ],
-      gallery: [],
+      gallery: [
+        {
+          id: "welcome",
+          src: "/images/projects/heartcare/welcome.png",
+          alt: "HeartCare welcome screen with the HeartCare logo, the message 'Jaga Detak Sehat Jantung Anda', three feature tiles, and options to start or create an account.",
+          title: "Welcome screen",
+          caption:
+            "The opening screen introduces HeartCare's screening, cardiology, and reminder features, with actions to get started or register a new account.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "login",
+          src: "/images/projects/heartcare/login.png",
+          alt: "HeartCare login screen with Masuk Pasien and Masuk Dokter tabs above empty email and password fields.",
+          title: "Role-based sign-in",
+          caption:
+            "Separate sign-in for patients and doctors, with email, password, and account recovery entry points.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "patient-home",
+          src: "/images/projects/heartcare/patient-home.png",
+          alt: "HeartCare patient home screen showing the AI screening card, service tiles for medication reminders, doctor consultation, and health education, a sample reminder card, and the bottom navigation.",
+          title: "Patient home",
+          caption:
+            "The patient dashboard after sign-in, with the AI screening entry point, service tiles, and bottom navigation.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "screening-form",
+          src: "/images/projects/heartcare/screening-form.png",
+          alt: "HeartCare screening form, step 5 of 5, asking for the number of vessels visible on examination and the thal test result.",
+          title: "Screening input",
+          caption:
+            "Step 5 of the structured screening questionnaire, capturing clinical observations and test results.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "screening-data",
+          src: "/images/projects/heartcare/screening-data.png",
+          alt: "HeartCare data review screen listing age, sex, chest pain type, blood pressure, cholesterol, fasting blood sugar, ECG, maximum heart rate, and other screening values.",
+          title: "Data review",
+          caption:
+            "A summary of the entered screening values for confirmation before the risk result is produced.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "screening-result",
+          src: "/images/projects/heartcare/screening-result.png",
+          alt: "HeartCare screening result screen showing a green 'Risiko Rendah' card, a recommendation, and buttons to consult a doctor or return home.",
+          title: "Screening result",
+          caption:
+            "A low-risk result with a plain-language explanation, a lifestyle recommendation, and a shortcut to consult a doctor.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "screening-history",
+          src: "/images/projects/heartcare/screening-history.png",
+          alt: "HeartCare screening history detail screen with a 'Rendah' badge, a low-risk evaluation summary, and grouped sections of recorded vital measurements and heart test results.",
+          title: "Screening history",
+          caption:
+            "A saved screening record with its risk level, evaluation summary, and the data entered for that assessment.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "doctor-booking",
+          src: "/images/projects/heartcare/doctor-booking.png",
+          alt: "HeartCare schedule selection screen showing a September 2026 calendar, consultation method options, 15 to 60 minute duration choices, a slot status legend, and morning time slots marked available or already booked.",
+          title: "Doctor scheduling",
+          caption:
+            "Booking flow for choosing a consultation date, session duration, and an available time slot from a doctor's schedule.",
+          ...HEARTCARE_SCREEN,
+        },
+        {
+          id: "consultation-chat",
+          src: "/images/projects/heartcare/consultation-chat.png",
+          alt: "HeartCare consultation chat screen showing a real-time Firebase connection notice, a patient message, a doctor reply, a shared low-risk screening result card, and a message composer.",
+          title: "Consultation chat",
+          caption:
+            "Real-time consultation messaging with a shared screening result card, so the doctor can review the latest assessment in context.",
+          ...HEARTCARE_SCREEN,
+        },
+      ],
     },
   ],
 
@@ -236,6 +327,8 @@ export const enContent: SiteContent = {
     caseStudy: "Case study",
     overview: "Project overview",
     placeholder: "Placeholder content",
+    projectType: "Project type",
+    institution: "Institution",
     role: "Role",
     year: "Year",
     timeline: "Timeline",
@@ -244,6 +337,11 @@ export const enContent: SiteContent = {
     snapshot: "Snapshot",
     allProjects: "All projects",
     gallery: "Gallery",
+    galleryEyebrow: "App screens",
+    galleryDescription:
+      "The patient flow from sign-in to consultation, shown in original portrait proportions. All health and medication values are synthetic demo data.",
+    demoNotice:
+      "All screens show synthetic demo data. No real patient or clinical information is displayed.",
     previous: "Previous project",
     next: "Next project",
     viewLive: "View live",
