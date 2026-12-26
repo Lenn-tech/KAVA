@@ -49,6 +49,9 @@ export async function generateMetadata({
         "x-default": "/en",
       },
     },
+    verification: {
+      google: "MdiS4jaz4oEaSs7SmmvvRV9bwoECo3KiCFZblw1AjAA",
+    },
     ...socialMetadata,
     formatDetection: {
       email: false,
