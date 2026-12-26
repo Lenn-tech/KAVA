@@ -19,8 +19,14 @@ export function proxy(request: NextRequest) {
   const segments = pathname.split("/").filter(Boolean);
   const first = segments[0];
 
-  // Next.js metadata icon routes must reach the app untouched.
-  if (pathname === "/-/icon.svg") return NextResponse.next();
+  // Next.js metadata and icon routes must reach the app untouched.
+  if (
+    pathname === "/robots.txt" ||
+    pathname === "/sitemap.xml" ||
+    pathname === "/-/icon.svg"
+  ) {
+    return NextResponse.next();
+  }
   if (segments.length === 2 && segments[1] === "icon.svg") {
     return NextResponse.next();
   }
@@ -59,8 +65,10 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Static artwork in `public/images` must bypass locale routing so the
-  // image optimizer and direct file requests resolve instead of being
-  // redirected to a locale-prefixed path.
-  matcher: ["/((?!_next/|__nextjs|images/).*)"],
+  // Next.js metadata routes and static artwork in `public/images` must bypass
+  // locale routing so they resolve at the root instead of being redirected to
+  // a locale-prefixed path.
+  matcher: [
+    "/((?!_next/|__nextjs|images/|robots[.]txt$|sitemap[.]xml$).*)",
+  ],
 };

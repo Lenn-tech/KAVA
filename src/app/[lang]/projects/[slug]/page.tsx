@@ -8,14 +8,20 @@ import { ProjectHeader } from "@/components/projects/project-header";
 import { ProjectMedia } from "@/components/projects/project-media";
 import { ProjectNarrative } from "@/components/projects/project-narrative";
 import { ProjectNav } from "@/components/projects/project-nav";
+import { JsonLd } from "@/components/seo/json-ld";
 import { getContent } from "@/data/content";
 import { projectSlugs } from "@/data/project-slugs";
 import { isLocale, localePath } from "@/lib/i18n";
+import {
+  getProjectSocialImage,
+  getSocialMetadata,
+} from "@/lib/metadata";
 import {
   getAdjacentProjects,
   getProjectBySlug,
 } from "@/lib/projects";
 import { siteConfig } from "@/lib/site";
+import { getProjectStructuredData } from "@/lib/structured-data";
 
 type ProjectPageProps = {
   params: Promise<{ lang: string; slug: string }>;
@@ -40,12 +46,21 @@ export async function generateMetadata({
 
   const isPlaceholder = project.status === "placeholder";
   const socialTitle = `${project.title} — ${siteConfig.name}`;
+  const projectPath = localePath(lang, `/projects/${project.slug}`);
+  const socialMetadata = getSocialMetadata({
+    locale: lang,
+    kind: "article",
+    urlPath: projectPath,
+    title: socialTitle,
+    description: project.summary,
+    image: getProjectSocialImage(lang, project),
+  });
 
   return {
     title: project.title,
     description: project.summary,
     alternates: {
-      canonical: `/${lang}/projects/${project.slug}`,
+      canonical: projectPath,
       languages: {
         en: `/en/projects/${project.slug}`,
         id: `/id/projects/${project.slug}`,
@@ -55,18 +70,7 @@ export async function generateMetadata({
     robots: isPlaceholder
       ? { index: false, follow: false }
       : { index: true, follow: true },
-    openGraph: {
-      type: "article",
-      locale: lang === "en" ? "en_US" : "id_ID",
-      siteName: siteConfig.name,
-      title: socialTitle,
-      description: project.summary,
-    },
-    twitter: {
-      card: "summary",
-      title: socialTitle,
-      description: project.summary,
-    },
+    ...socialMetadata,
   };
 }
 
@@ -94,6 +98,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       id="top"
       className="relative isolate overflow-hidden pb-24 pt-28 sm:pb-28 sm:pt-32 lg:pb-32 lg:pt-40"
     >
+      <JsonLd data={getProjectStructuredData(lang, content, project)} />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-[-16rem] top-[-10rem] -z-10 size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.2),transparent_72%)]"

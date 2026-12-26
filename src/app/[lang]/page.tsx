@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/json-ld";
 import { About } from "@/components/sections/about";
 import { Capabilities } from "@/components/sections/capabilities";
 import { Contact } from "@/components/sections/contact";
@@ -10,6 +11,7 @@ import { StackStrip } from "@/components/sections/stack-strip";
 import { TechStack } from "@/components/sections/tech-stack";
 import { getContent } from "@/data/content";
 import { isLocale } from "@/lib/i18n";
+import { getHomeStructuredData } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   robots: {
@@ -27,6 +29,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
+      <JsonLd data={getHomeStructuredData(lang, content)} />
       <Hero content={content} />
       <About content={content} />
       <Capabilities content={content} />
